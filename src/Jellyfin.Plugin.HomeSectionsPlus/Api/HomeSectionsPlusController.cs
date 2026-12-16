@@ -171,7 +171,7 @@ public class HomeSectionsPlusController : ControllerBase
             return BadRequest(new { error = "seasonId and userId are required" });
         }
 
-        var result = _seasonalSection.GetResults(
+        var result = _seasonalSection.GetResultsForDate(
             new SectionPayload { UserId = userId, AdditionalData = seasonId },
             DateOnly.FromDateTime(DateTime.Now),
             ignoreWindow);

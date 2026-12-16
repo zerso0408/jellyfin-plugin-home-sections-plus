@@ -42,15 +42,20 @@ public sealed class SeasonalSection
         _logger = loggerFactory.CreateLogger<SeasonalSection>();
     }
 
-    /// <summary>Entry point invoked by HSS. Never throws.</summary>
+    /// <summary>
+    /// Entry point invoked by HSS. Never throws.
+    /// Must stay the only public method of this name: HSS finds it with
+    /// <c>Type.GetMethod("GetResults")</c>, which throws on an overload, and every season row then
+    /// answered 500.
+    /// </summary>
     public QueryResult<BaseItemDto> GetResults(SectionPayload payload) =>
-        GetResults(payload, DateOnly.FromDateTime(DateTime.Now), ignoreWindow: false);
+        GetResultsForDate(payload, DateOnly.FromDateTime(DateTime.Now), ignoreWindow: false);
 
     /// <summary>
     /// Builds the section for <paramref name="date"/>. With <paramref name="ignoreWindow"/> the
     /// date window is skipped (used by the preview in the config page).
     /// </summary>
-    public QueryResult<BaseItemDto> GetResults(SectionPayload payload, DateOnly date, bool ignoreWindow)
+    public QueryResult<BaseItemDto> GetResultsForDate(SectionPayload payload, DateOnly date, bool ignoreWindow)
     {
         try
         {

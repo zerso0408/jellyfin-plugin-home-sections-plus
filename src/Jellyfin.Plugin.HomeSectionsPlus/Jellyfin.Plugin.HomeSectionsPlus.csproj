@@ -9,9 +9,9 @@
     <AssemblyName>Jellyfin.Plugin.HomeSectionsPlus</AssemblyName>
 
     <!-- Keep in sync with build/build.ps1. -->
-    <Version>1.4.2.0</Version>
-    <AssemblyVersion>1.4.2.0</AssemblyVersion>
-    <FileVersion>1.4.2.0</FileVersion>
+    <Version>1.4.3.0</Version>
+    <AssemblyVersion>1.4.3.0</AssemblyVersion>
+    <FileVersion>1.4.3.0</FileVersion>
 
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

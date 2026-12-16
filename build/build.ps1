@@ -15,7 +15,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = "1.4.2.0",
+    [string]$Version = "1.4.3.0",
     [string]$Configuration = "Release",
     [string]$TargetAbi = "12.0.0.0"
 )
