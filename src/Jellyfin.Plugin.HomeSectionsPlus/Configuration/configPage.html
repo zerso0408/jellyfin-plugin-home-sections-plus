@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <title>Home Sections Plus</title>
+</head>
+<body>
+<div id="HomeSectionsPlusConfigPage"
+     data-role="page"
+     class="page type-interior pluginConfigurationPage">
+    <style>
+        #HomeSectionsPlusConfigPage .hsp-tabs { display: flex; flex-wrap: wrap; gap: .5em; margin: 1em 0 1.5em; }
+        #HomeSectionsPlusConfigPage .hsp-tab { padding: .6em 1.2em; border-radius: .3em; border: 1px solid rgba(128,128,128,.4); background: transparent; color: inherit; cursor: pointer; font: inherit; }
+        #HomeSectionsPlusConfigPage .hsp-tab.active { background: #00a4dc; border-color: #00a4dc; color: #fff; }
+        #HomeSectionsPlusConfigPage .hsp-panel[hidden] { display: none; }
+        #HomeSectionsPlusConfigPage .hsp-status { padding: .7em 1em; border-radius: .3em; background: rgba(128,128,128,.12); margin-bottom: 1em; }
+        #HomeSectionsPlusConfigPage .hsp-ok { color: #52b54b; }
+        #HomeSectionsPlusConfigPage .hsp-warn { color: #ff9800; }
+        #HomeSectionsPlusConfigPage .hsp-season { border: 1px solid rgba(128,128,128,.35); border-radius: .4em; padding: 1em; margin-bottom: 1em; }
+        #HomeSectionsPlusConfigPage .hsp-season.off { opacity: .6; }
+        #HomeSectionsPlusConfigPage .hsp-row { display: flex; flex-wrap: wrap; gap: 1em; align-items: flex-end; margin-bottom: .8em; }
+        #HomeSectionsPlusConfigPage .hsp-field { display: flex; flex-direction: column; gap: .3em; flex: 1 1 12em; min-width: 0; }
+        #HomeSectionsPlusConfigPage .hsp-field.small { flex: 0 1 7em; }
+        #HomeSectionsPlusConfigPage .hsp-field label { font-size: .85em; opacity: .8; }
+        #HomeSectionsPlusConfigPage .hsp-field input[type=text],
+        #HomeSectionsPlusConfigPage .hsp-field input[type=number],
+        #HomeSectionsPlusConfigPage .hsp-field input[type=date],
+        #HomeSectionsPlusConfigPage .hsp-field select { width: 100%; box-sizing: border-box; padding: .5em; border-radius: .2em; border: 1px solid rgba(128,128,128,.4); background: rgba(0,0,0,.15); color: inherit; font: inherit; }
+        #HomeSectionsPlusConfigPage .hsp-field select option { color: #000; }
+        #HomeSectionsPlusConfigPage .hsp-info { font-size: .9em; opacity: .85; margin: .3em 0 .6em; }
+        #HomeSectionsPlusConfigPage .hsp-badge { display: inline-block; padding: .1em .6em; border-radius: 1em; font-size: .8em; margin-right: .5em; background: rgba(128,128,128,.25); }
+        #HomeSectionsPlusConfigPage .hsp-badge.live { background: #52b54b; color: #fff; }
+        #HomeSectionsPlusConfigPage .hsp-actions { display: flex; flex-wrap: wrap; gap: .5em; }
+        #HomeSectionsPlusConfigPage .hsp-btn { padding: .45em 1em; border-radius: .2em; border: 1px solid rgba(128,128,128,.4); background: transparent; color: inherit; cursor: pointer; font: inherit; }
+        #HomeSectionsPlusConfigPage .hsp-btn.danger { border-color: #c33; color: #e55; }
+        #HomeSectionsPlusConfigPage .hsp-preview { font-size: .9em; margin-top: .6em; }
+        #HomeSectionsPlusConfigPage .hsp-anchor { display: flex; gap: .5em; }
+        #HomeSectionsPlusConfigPage .hsp-anchor > * { flex: 1 1 0; min-width: 0; }
+    </style>
+
+    <div class="content-primary">
+        <form id="HomeSectionsPlusConfigForm">
+            <h2 class="sectionTitle">Home Sections Plus</h2>
+            <div id="HspStatus" class="hsp-status">Status wird geladen…</div>
+
+            <div class="checkboxContainer checkboxContainer-withDescription">
+                <label class="emby-checkbox-label">
+                    <input is="emby-checkbox" type="checkbox" id="ForceSectionsForAllUsers" class="emby-checkbox" />
+                    <span>Sections automatisch für alle Benutzer einschalten</span>
+                </label>
+                <div class="fieldDescription checkboxFieldDescription">
+                    Neue Sections dieses Plugins bekommen in Home Screen Sections eine eingeschaltete Zeile mit
+                    „Allow User Override“ aus. Sonst sieht ein Benutzer, der seine Startseiten-Einstellungen einmal
+                    gespeichert hat, neue Sections nie. Mit der Section-Schnittstelle (Home Screen Sections 3.0.4.3
+                    aus deinem Fork) passiert das <strong>nur einmal pro Section</strong>, danach entscheidest du dort
+                    selbst. Bei älteren Versionen setzt das Plugin es bei jedem Speichern und Start erneut.
+                </div>
+            </div>
+
+            <div class="hsp-tabs" role="tablist">
+                <button type="button" class="hsp-tab active" data-tab="seasonal">Saisonal</button>
+                <button type="button" class="hsp-tab" data-tab="recently">Zuletzt hinzugefügt</button>
+                <button type="button" class="hsp-tab" data-tab="played">Zuletzt gesehen</button>
+                <button type="button" class="hsp-tab" data-tab="streamystats">Streamystats</button>
+            </div>
+
+            <!-- ============================================================ Saisonal -->
+            <div class="hsp-panel" data-panel="seasonal">
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="SeasonalEnabled" class="emby-checkbox" />
+                        <span>Saisonale Sections einschalten</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Jede Saison wird eine eigene Section in Home Screen Sections. Sie zeigt den <em>Inhalt</em>
+                        der gewählten Collection, aber nur im eingestellten Zeitraum. Außerhalb davon ist sie leer
+                        und damit auf der Startseite unsichtbar. Aktiviere die Saisons einmal in Home Screen Sections
+                        und lass sie dann an.
+                    </div>
+                </div>
+
+                <div class="hsp-row">
+                    <div class="hsp-field">
+                        <label for="HspTestDate">Kalender prüfen für Datum</label>
+                        <input type="date" id="HspTestDate" />
+                    </div>
+                    <div class="hsp-field">
+                        <label for="HspAddPreset">Saison hinzufügen</label>
+                        <select id="HspAddPreset"></select>
+                    </div>
+                    <div class="hsp-field small">
+                        <button type="button" class="hsp-btn" id="HspAddSeason">Hinzufügen</button>
+                    </div>
+                </div>
+                <div id="HspCalendarInfo" class="hsp-info"></div>
+
+                <div id="HspSeasons"></div>
+            </div>
+
+            <!-- ============================================================ Zuletzt hinzugefügt -->
+            <div class="hsp-panel" data-panel="recently" hidden>
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="RecentlyAddedEnabled" class="emby-checkbox" />
+                        <span>„Zuletzt hinzugefügt“ pro Bibliothek einschalten</span>
+                    </label>
+                </div>
+
+                <h3>Bibliotheken</h3>
+                <div class="fieldDescription" style="margin-bottom:1em;">
+                    Jede angehakte Bibliothek bekommt eine eigene Section.
+                </div>
+                <div id="HspLibraries"></div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="RecentlyAddedTitleFormat">Section-Titel</label>
+                    <input is="emby-input" type="text" id="RecentlyAddedTitleFormat" />
+                    <div class="fieldDescription"><code>{0}</code> wird durch den Namen der Bibliothek ersetzt.</div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="RecentlyAddedItemsPerLibrary">Einträge pro Bibliothek</label>
+                    <input is="emby-input" type="number" id="RecentlyAddedItemsPerLibrary" min="1" max="500" step="1" />
+                </div>
+
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="RecentlyAddedHideWatched" class="emby-checkbox" />
+                        <span>Bereits gesehene ausblenden</span>
+                    </label>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="RecentlyAddedGroupEpisodesAsSeries" class="emby-checkbox" />
+                        <span>Serien-Cover statt Episodenbild</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Neue Episoden erscheinen als ihre Serie (eine Karte pro Serie).
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ Zuletzt gesehen -->
+            <div class="hsp-panel" data-panel="played" hidden>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="RecentlyPlayedEnabled" class="emby-checkbox" />
+                        <span>„Zuletzt gesehen“ einschalten</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Zeigt jedem Benutzer, was er zuletzt abgespielt hat, das Neueste zuerst. Serien erscheinen
+                        als eine Karte pro Serie, nicht als einzelne Episoden.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="RecentlyPlayedTitle">Section-Titel</label>
+                    <input is="emby-input" type="text" id="RecentlyPlayedTitle" />
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="RecentlyPlayedLimit">Anzahl Karten</label>
+                    <input is="emby-input" type="number" id="RecentlyPlayedLimit" min="1" max="100" step="1" />
+                </div>
+
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="RecentlyPlayedShowMovies" class="emby-checkbox" />
+                        <span>Filme anzeigen</span>
+                    </label>
+                </div>
+
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="RecentlyPlayedShowSeries" class="emby-checkbox" />
+                        <span>Serien anzeigen</span>
+                    </label>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="RecentlyPlayedIncludeInProgress" class="emby-checkbox" />
+                        <span>Auch angefangene Titel zählen</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Aus: nur zu Ende gesehene Filme und Episoden.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ Streamystats -->
+            <div class="hsp-panel" data-panel="streamystats" hidden>
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="StreamystatsEnabled" class="emby-checkbox" />
+                        <span>Streamystats-Empfehlungen einschalten</span>
+                    </label>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="StreamystatsUrl">Streamystats-Adresse</label>
+                    <input is="emby-input" type="text" id="StreamystatsUrl" placeholder="http://localhost:3000" />
+                    <div class="fieldDescription">Muss vom Jellyfin-Server aus erreichbar sein. Ohne <code>/api</code> am Ende.</div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="StreamystatsAdminToken">Jellyfin-Admin-Token</label>
+                    <input is="emby-input" type="password" id="StreamystatsAdminToken" autocomplete="off" />
+                    <div class="fieldDescription">API-Schlüssel eines Administrators. Bleibt auf dem Server und wird nicht geloggt.</div>
+                </div>
+
+                <div class="selectContainer">
+                    <label class="selectLabel" for="StreamystatsRange">Zeitraum für Empfehlungen</label>
+                    <select is="emby-select" id="StreamystatsRange">
+                        <option value="all">Gesamter Zeitraum</option>
+                        <option value="7d">Letzte 7 Tage</option>
+                        <option value="30d">Letzte 30 Tage</option>
+                        <option value="90d">Letzte 90 Tage</option>
+                        <option value="thisMonth">Dieser Monat</option>
+                    </select>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="StreamystatsLimit">Einträge pro Section</label>
+                    <input is="emby-input" type="number" id="StreamystatsLimit" min="1" max="100" step="1" />
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="StreamystatsCacheTtlSeconds">Cache pro Benutzer (Sekunden)</label>
+                    <input is="emby-input" type="number" id="StreamystatsCacheTtlSeconds" min="0" step="1" />
+                    <div class="fieldDescription">0 schaltet den Cache aus.</div>
+                </div>
+
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="StreamystatsShowMatchPercentage" class="emby-checkbox" />
+                        <span>Übereinstimmung in Prozent am Titel anzeigen</span>
+                    </label>
+                </div>
+
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="StreamystatsHideWatched" class="emby-checkbox" />
+                        <span>Bereits gesehene ausblenden</span>
+                    </label>
+                </div>
+
+                <h3>Filme</h3>
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="StreamystatsMovieSectionEnabled" class="emby-checkbox" />
+                        <span>Film-Section anzeigen</span>
+                    </label>
+                </div>
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="StreamystatsMovieSectionTitle">Titel</label>
+                    <input is="emby-input" type="text" id="StreamystatsMovieSectionTitle" />
+                </div>
+
+                <h3>Serien</h3>
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input is="emby-checkbox" type="checkbox" id="StreamystatsSeriesSectionEnabled" class="emby-checkbox" />
+                        <span>Serien-Section anzeigen</span>
+                    </label>
+                </div>
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="StreamystatsSeriesSectionTitle">Titel</label>
+                    <input is="emby-input" type="text" id="StreamystatsSeriesSectionTitle" />
+                </div>
+            </div>
+
+            <div style="margin-top:2em;">
+                <button is="emby-button" type="button" id="HomeSectionsPlusSave" class="raised button-submit block emby-button">
+                    <span>Speichern</span>
+                </button>
+            </div>
+            <p class="fieldDescription" style="margin-top:1em;">
+                Neue oder geänderte Sections werden beim Speichern sofort bei Home Screen Sections angemeldet.
+                Ausgeschaltete Sections bleiben leer und damit unsichtbar. Aus der Liste in Home Screen Sections
+                verschwinden sie erst nach einem Neustart von Jellyfin.
+            </p>
+        </form>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var pluginId = "e3048654-6cd3-45d8-81d2-14c304f8e606";
+            var page = document.querySelector("#HomeSectionsPlusConfigPage");
+
+            var textFields = ["StreamystatsUrl", "StreamystatsAdminToken", "StreamystatsRange",
+                "StreamystatsMovieSectionTitle", "StreamystatsSeriesSectionTitle", "RecentlyAddedTitleFormat", "RecentlyPlayedTitle"];
+            var numberFields = ["StreamystatsLimit", "StreamystatsCacheTtlSeconds", "RecentlyAddedItemsPerLibrary", "RecentlyPlayedLimit"];
+            var boolFields = ["ForceSectionsForAllUsers", "SeasonalEnabled", "RecentlyAddedEnabled", "StreamystatsEnabled",
+                "RecentlyPlayedEnabled", "RecentlyPlayedShowMovies", "RecentlyPlayedShowSeries", "RecentlyPlayedIncludeInProgress",
+                "StreamystatsShowMatchPercentage", "StreamystatsHideWatched", "StreamystatsMovieSectionEnabled",
+                "StreamystatsSeriesSectionEnabled", "RecentlyAddedHideWatched", "RecentlyAddedGroupEpisodesAsSeries"];
+
+            var anchorKinds = [
+                { value: "Fixed", label: "Festes Datum" },
+                { value: "Easter", label: "Ostersonntag ±" },
+                { value: "Advent1", label: "1. Advent ±" },
+                { value: "MothersDay", label: "Muttertag ±" },
+                { value: "NthWeekday", label: "Wochentag im Monat ±" }
+            ];
+            var nthOptions = [
+                { value: "1", label: "1." }, { value: "2", label: "2." }, { value: "3", label: "3." },
+                { value: "4", label: "4." }, { value: "5", label: "5." }, { value: "-1", label: "letzter" }
+            ];
+            var weekdayOptions = [
+                { value: "1", label: "Montag" }, { value: "2", label: "Dienstag" }, { value: "3", label: "Mittwoch" },
+                { value: "4", label: "Donnerstag" }, { value: "5", label: "Freitag" }, { value: "6", label: "Samstag" },
+                { value: "0", label: "Sonntag" }
+            ];
+            var monthOptions = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
+                "September", "Oktober", "November", "Dezember"].map(function (m, i) { return { value: String(i + 1), label: m }; });
+            var sortOrders = [
+                { value: "RandomDaily", label: "Zufällig (täglich neu)" },
+                { value: "Newest", label: "Neueste zuerst" },
+                { value: "Rating", label: "Beste Bewertung" },
+                { value: "Name", label: "Alphabetisch" },
+                { value: "Collection", label: "Wie in der Collection" }
+            ];
+
+            var state = { seasons: [], presets: [], collections: [], status: {} };
+
+            function $(sel) { return page.querySelector(sel); }
+
+            function esc(value) {
+                return String(value == null ? "" : value)
+                    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+            }
+
+            function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+            function germanDate(iso) {
+                if (!iso) { return "?"; }
+                var p = iso.split("-");
+                return p[2] + "." + p[1] + "." + p[0];
+            }
+
+            function todayIso() {
+                var d = new Date();
+                return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+            }
+
+            function options(list, selected) {
+                return list.map(function (o) {
+                    return '<option value="' + esc(o.value) + '"' + (o.value === selected ? " selected" : "") + ">" + esc(o.label) + "</option>";
+                }).join("");
+            }
+
+            function api(path) {
+                return window.ApiClient.getJSON(window.ApiClient.getUrl(path));
+            }
+
+            // ------------------------------------------------------------ tabs
+
+            function showTab(name) {
+                page.querySelectorAll(".hsp-tab").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === name); });
+                page.querySelectorAll(".hsp-panel").forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+            }
+
+            // ------------------------------------------------------------ status
+
+            // Why HSS would (not) show a section to the current user.
+            function visibilityText(sec) {
+                if (sec.inAdminTable == null) { return '<span style="opacity:.6">unbekannt</span>'; }
+                if (!sec.inAdminTable) {
+                    return '<span class="hsp-warn">✖ fehlt in der Tabelle von Home Screen Sections. Dort mit „Add Section“ hinzufügen.</span>';
+                }
+                if (!sec.adminEnabled) {
+                    return '<span class="hsp-warn">✖ in Home Screen Sections ausgeschaltet.</span>';
+                }
+                if (sec.enabledForUser === false) {
+                    return '<span class="hsp-warn">✖ in deinen persönlichen Startseiten-Einstellungen aus.</span>'
+                        + (sec.allowUserOverride
+                            ? " Abhilfe: in Home Screen Sections bei dieser Zeile „Allow User Override“ ausschalten, dann gilt sie für alle Benutzer."
+                            : "");
+                }
+                return '<span class="hsp-ok">✔ wird angezeigt</span> (wenn sie gerade Inhalt hat)';
+            }
+
+            function loadStatus() {
+                return api("HomeSectionsPlus/Status?userId=" + encodeURIComponent(window.ApiClient.getCurrentUserId())).then(function (s) {
+                    var el = $("#HspStatus");
+                    if (s.homeScreenSectionsFound) {
+                        var rows = (s.configuredSections || []).map(function (sec) {
+                            return "<li><strong>" + esc(sec.title) + "</strong>: " + visibilityText(sec) + "</li>";
+                        }).join("");
+                        el.innerHTML = '<span class="hsp-ok">✔ Home Screen Sections gefunden.</span> '
+                            + esc(s.registeredSectionIds.length) + " Section(s) angemeldet. "
+                            + (s.nativeApi
+                                ? "Verbunden über die Section-Schnittstelle von Home Screen Sections."
+                                : '<span class="hsp-warn">Ältere Home-Screen-Sections-Version ohne Section-Schnittstelle: das Plugin passt dessen Einstellungen selbst an.</span>')
+                            + (rows ? '<details style="margin-top:.5em"><summary>Sichtbarkeit für dich prüfen</summary><ul style="margin:.5em 0 0;padding-left:1.2em">' + rows + "</ul></details>" : "");
+                    } else {
+                        el.innerHTML = '<span class="hsp-warn">⚠ Home Screen Sections wurde (noch) nicht gefunden.</span> '
+                            + "Ist das Plugin installiert und aktiv? Nach dem Start von Jellyfin kann es bis zu einer Minute dauern.";
+                    }
+                }).catch(function () {
+                    $("#HspStatus").textContent = "Status konnte nicht geladen werden.";
+                });
+            }
+
+            // ------------------------------------------------------------ seasons
+
+            // Which inputs each anchor kind uses.
+            function anchorParts(kind) {
+                return {
+                    Date: kind === "Fixed",
+                    Nth: kind === "NthWeekday",
+                    Weekday: kind === "NthWeekday",
+                    Month: kind === "NthWeekday",
+                    Offset: kind !== "Fixed"
+                };
+            }
+
+            function anchorHtml(prefix, s) {
+                var kind = s[prefix + "Kind"] || "Fixed";
+                var show = anchorParts(kind);
+                var hide = function (part) { return show[part] ? "" : " hidden"; };
+                var dateValue = pad(s[prefix + "Day"] || 1) + "." + pad(s[prefix + "Month"] || 1) + ".";
+                var nth = s[prefix + "Nth"] == null ? "1" : String(s[prefix + "Nth"]);
+                var weekday = s[prefix + "Weekday"] == null ? "6" : String(s[prefix + "Weekday"]);
+                var month = String(s[prefix + "Month"] || 1);
+
+                return '<div class="hsp-anchor">'
+                    + '<select data-f="' + prefix + 'Kind">' + options(anchorKinds, kind) + "</select>"
+                    + '<input type="text" data-f="' + prefix + 'Date" placeholder="TT.MM." value="' + esc(dateValue) + '"' + hide("Date") + " />"
+                    + '<select data-f="' + prefix + 'Nth"' + hide("Nth") + ">" + options(nthOptions, nth) + "</select>"
+                    + '<select data-f="' + prefix + 'Weekday"' + hide("Weekday") + ">" + options(weekdayOptions, weekday) + "</select>"
+                    + '<select data-f="' + prefix + 'MonthSel"' + hide("Month") + ">" + options(monthOptions, month) + "</select>"
+                    + '<input type="number" data-f="' + prefix + 'Offset" title="Tage vorher (−) oder nachher (+)" value="' + esc(s[prefix + "Offset"] || 0) + '"' + hide("Offset") + " />"
+                    + "</div>";
+            }
+
+            function seasonStatusHtml(season) {
+                var st = (state.status.seasons || []).filter(function (x) { return x.id === season.Id; })[0];
+                if (!st) { return '<span class="hsp-badge">nicht gespeichert</span>'; }
+
+                var html = "";
+                if (!st.validId) {
+                    html += '<span class="hsp-badge" style="background:#c33;color:#fff">ungültige ID</span>';
+                }
+                if (st.activeOnDate) {
+                    html += '<span class="hsp-badge live">läuft</span>';
+                } else {
+                    html += '<span class="hsp-badge">nicht aktiv</span>';
+                }
+                if (st.windowStart) {
+                    html += (st.activeOnDate ? "Zeitraum: " : "Nächster Zeitraum: ")
+                        + germanDate(st.windowStart) + " – " + germanDate(st.windowEnd);
+                } else {
+                    html += "Zeitraum ungültig";
+                }
+                html += " · Collection: " + (st.collectionName
+                    ? esc(st.collectionName) + (st.collectionFromSearch ? " (über Suchbegriffe gefunden)" : "")
+                    : '<span class="hsp-warn">keine gefunden</span>');
+                return html;
+            }
+
+            function renderSeasons() {
+                var container = $("#HspSeasons");
+                var collectionOptions = [{ value: "", label: "Automatisch über Suchbegriffe" }].concat(
+                    state.collections.map(function (c) { return { value: c.Id, label: c.Name }; }));
+
+                container.innerHTML = state.seasons.map(function (s, index) {
+                    return '<div class="hsp-season' + (s.Enabled ? "" : " off") + '" data-index="' + index + '">'
+                        + '<div class="hsp-row">'
+                        + '<div class="hsp-field" style="flex:0 0 auto"><label>&nbsp;</label>'
+                        + '<label style="opacity:1;font-size:1em"><input type="checkbox" data-f="Enabled"' + (s.Enabled ? " checked" : "") + " /> aktiv</label></div>"
+                        + '<div class="hsp-field" style="flex:2 1 14em"><label>Titel</label><input type="text" data-f="Title" value="' + esc(s.Title) + '" /></div>'
+                        + '<div class="hsp-field" style="flex:2 1 14em"><label>Collection</label><select data-f="CollectionId">'
+                        + options(collectionOptions, normalizeId(s.CollectionId)) + "</select></div>"
+                        + "</div>"
+                        + '<div class="hsp-row">'
+                        + '<div class="hsp-field" style="flex:1 1 20em"><label>Beginn</label>' + anchorHtml("Start", s) + "</div>"
+                        + '<div class="hsp-field" style="flex:1 1 20em"><label>Ende</label>' + anchorHtml("End", s) + "</div>"
+                        + "</div>"
+                        + '<div class="hsp-row">'
+                        + '<div class="hsp-field"><label>Suchbegriffe (für „Automatisch“, mit | getrennt)</label><input type="text" data-f="MatchTerms" value="' + esc(s.MatchTerms) + '" /></div>'
+                        + '<div class="hsp-field small"><label>Anzahl</label><input type="number" min="1" max="100" data-f="Limit" value="' + esc(s.Limit) + '" /></div>'
+                        + '<div class="hsp-field"><label>Sortierung</label><select data-f="SortOrder">' + options(sortOrders, s.SortOrder) + "</select></div>"
+                        + '<div class="hsp-field" style="flex:0 0 auto"><label>&nbsp;</label>'
+                        + '<label style="opacity:1;font-size:1em"><input type="checkbox" data-f="HideWatched"' + (s.HideWatched ? " checked" : "") + " /> Gesehene ausblenden</label></div>"
+                        + "</div>"
+                        + '<div class="hsp-info">' + seasonStatusHtml(s) + ' <span style="opacity:.6">· ID: ' + esc(s.Id) + "</span></div>"
+                        + '<div class="hsp-actions">'
+                        + '<button type="button" class="hsp-btn" data-action="preview">Inhalt ansehen</button>'
+                        + '<button type="button" class="hsp-btn danger" data-action="delete">Entfernen</button>'
+                        + "</div>"
+                        + '<div class="hsp-preview" hidden></div>'
+                        + "</div>";
+                }).join("") || '<div class="hsp-info">Keine Saisons angelegt.</div>';
+            }
+
+            function normalizeId(id) { return (id || "").replace(/-/g, "").toLowerCase(); }
+
+            function readSeasonsFromForm() {
+                page.querySelectorAll("#HspSeasons .hsp-season").forEach(function (card) {
+                    var s = state.seasons[parseInt(card.dataset.index, 10)];
+                    var get = function (f) { return card.querySelector('[data-f="' + f + '"]'); };
+
+                    s.Enabled = get("Enabled").checked;
+                    s.Title = get("Title").value.trim();
+                    s.CollectionId = get("CollectionId").value;
+                    s.MatchTerms = get("MatchTerms").value.trim();
+                    s.Limit = parseInt(get("Limit").value, 10) || 20;
+                    s.SortOrder = get("SortOrder").value;
+                    s.HideWatched = get("HideWatched").checked;
+
+                    ["Start", "End"].forEach(function (p) {
+                        var kind = get(p + "Kind").value;
+                        s[p + "Kind"] = kind;
+                        s[p + "Offset"] = parseInt(get(p + "Offset").value, 10) || 0;
+                        s[p + "Nth"] = parseInt(get(p + "Nth").value, 10);
+                        s[p + "Weekday"] = parseInt(get(p + "Weekday").value, 10);
+
+                        if (kind === "NthWeekday") {
+                            s[p + "Month"] = parseInt(get(p + "MonthSel").value, 10);
+                        } else {
+                            var m = /^\s*(\d{1,2})\.(\d{1,2})\.?\s*$/.exec(get(p + "Date").value);
+                            if (m) {
+                                s[p + "Day"] = parseInt(m[1], 10);
+                                s[p + "Month"] = parseInt(m[2], 10);
+                            }
+                        }
+                    });
+                });
+            }
+
+            function uniqueId(base) {
+                var id = base, n = 2;
+                var taken = function (x) { return state.seasons.some(function (s) { return s.Id === x; }); };
+                while (taken(id)) { id = base + "-" + n++; }
+                return id;
+            }
+
+            function addSeason() {
+                readSeasonsFromForm();
+                var value = $("#HspAddPreset").value;
+                var season;
+                if (value === "__custom") {
+                    season = {
+                        Id: uniqueId("eigene-" + Math.random().toString(36).slice(2, 7)),
+                        Enabled: true, Title: "Neue Saison", CollectionId: "", MatchTerms: "",
+                        StartKind: "Fixed", StartMonth: 1, StartDay: 1, StartOffset: 0, StartNth: 1, StartWeekday: 6,
+                        EndKind: "Fixed", EndMonth: 1, EndDay: 31, EndOffset: 0, EndNth: 1, EndWeekday: 6,
+                        Category: "",
+                        Limit: 20, SortOrder: "RandomDaily", HideWatched: false
+                    };
+                } else {
+                    var preset = state.presets.filter(function (p) { return p.Id === value; })[0];
+                    if (!preset) { return; }
+                    season = JSON.parse(JSON.stringify(preset));
+                    season.Id = uniqueId(preset.Id);
+                    season.Enabled = true;
+                }
+                state.seasons.push(season);
+                renderSeasons();
+            }
+
+            function onSeasonsClick(e) {
+                var button = e.target.closest("button[data-action]");
+                if (!button) { return; }
+                var card = button.closest(".hsp-season");
+                var index = parseInt(card.dataset.index, 10);
+
+                if (button.dataset.action === "delete") {
+                    readSeasonsFromForm();
+                    state.seasons.splice(index, 1);
+                    renderSeasons();
+                    return;
+                }
+
+                if (button.dataset.action === "preview") {
+                    var target = card.querySelector(".hsp-preview");
+                    target.hidden = false;
+                    target.textContent = "Lade…";
+                    var season = state.seasons[index];
+                    api("HomeSectionsPlus/Seasonal/Preview?ignoreWindow=true&seasonId=" + encodeURIComponent(season.Id)
+                        + "&userId=" + encodeURIComponent(window.ApiClient.getCurrentUserId()))
+                        .then(function (r) {
+                            if (!r.count) {
+                                target.textContent = "Keine Einträge. Ist die Saison gespeichert, eingeschaltet und hat eine Collection? (Vorschau zeigt den gespeicherten Stand.)";
+                                return;
+                            }
+                            target.innerHTML = "<strong>" + esc(r.count) + " Einträge (Vorschau unabhängig vom Datum):</strong> "
+                                + r.items.map(function (i) { return esc(i.name) + (i.year ? " (" + esc(i.year) + ")" : ""); }).join(", ");
+                        })
+                        .catch(function () { target.textContent = "Vorschau fehlgeschlagen."; });
+                }
+            }
+
+            function onSeasonsChange(e) {
+                var f = e.target.dataset.f;
+                if (f === "StartKind" || f === "EndKind") {
+                    var prefix = f === "StartKind" ? "Start" : "End";
+                    var anchor = e.target.closest(".hsp-anchor");
+                    var show = anchorParts(e.target.value);
+                    anchor.querySelector('[data-f="' + prefix + 'Date"]').hidden = !show.Date;
+                    anchor.querySelector('[data-f="' + prefix + 'Nth"]').hidden = !show.Nth;
+                    anchor.querySelector('[data-f="' + prefix + 'Weekday"]').hidden = !show.Weekday;
+                    anchor.querySelector('[data-f="' + prefix + 'MonthSel"]').hidden = !show.Month;
+                    anchor.querySelector('[data-f="' + prefix + 'Offset"]').hidden = !show.Offset;
+                }
+                if (f === "Enabled") {
+                    e.target.closest(".hsp-season").classList.toggle("off", !e.target.checked);
+                }
+            }
+
+            function loadSeasonStatus() {
+                var date = $("#HspTestDate").value || todayIso();
+                return api("HomeSectionsPlus/Seasonal/Status?date=" + encodeURIComponent(date)).then(function (st) {
+                    state.status = st;
+                    $("#HspCalendarInfo").textContent = "Im Jahr " + date.slice(0, 4) + ": Ostersonntag " + germanDate(st.easter)
+                        + " · Muttertag " + germanDate(st.mothersDay) + " · 1. Advent " + germanDate(st.firstAdvent);
+                }).catch(function () { state.status = {}; });
+            }
+
+            function refreshSeasonStatus() {
+                readSeasonsFromForm();
+                loadSeasonStatus().then(renderSeasons);
+            }
+
+            // ------------------------------------------------------------ libraries
+
+            function renderLibraries(folders, enabledIds) {
+                var enabled = {};
+                (enabledIds || []).forEach(function (id) { enabled[normalizeId(id)] = true; });
+                $("#HspLibraries").innerHTML = folders
+                    .slice()
+                    .sort(function (a, b) { return (a.Name || "").localeCompare(b.Name || ""); })
+                    .map(function (f) {
+                        return '<div class="checkboxContainer"><label class="emby-checkbox-label">'
+                            + '<input is="emby-checkbox" type="checkbox" class="emby-checkbox" data-library-id="' + esc(f.ItemId) + '"'
+                            + (enabled[normalizeId(f.ItemId)] ? " checked" : "") + " />"
+                            + "<span>" + esc(f.Name) + (f.CollectionType ? " (" + esc(f.CollectionType) + ")" : "") + "</span>"
+                            + "</label></div>";
+                    }).join("");
+            }
+
+            // ------------------------------------------------------------ load / save
+
+            function loadConfig() {
+                Dashboard.showLoadingMsg();
+                if (!$("#HspTestDate").value) { $("#HspTestDate").value = todayIso(); }
+
+                Promise.all([
+                    window.ApiClient.getPluginConfiguration(pluginId),
+                    window.ApiClient.getVirtualFolders(),
+                    window.ApiClient.getItems(window.ApiClient.getCurrentUserId(), { IncludeItemTypes: "BoxSet", Recursive: true, SortBy: "SortName" }),
+                    api("HomeSectionsPlus/Seasonal/Presets"),
+                    loadSeasonStatus(),
+                    loadStatus()
+                ]).then(function (r) {
+                    var config = r[0];
+
+                    textFields.concat(numberFields).forEach(function (f) {
+                        var el = $("#" + f);
+                        if (el) { el.value = config[f] == null ? "" : config[f]; }
+                    });
+                    boolFields.forEach(function (f) {
+                        var el = $("#" + f);
+                        if (el) { el.checked = config[f] === true; }
+                    });
+
+                    renderLibraries(r[1] || [], config.RecentlyAddedLibraryIds);
+
+                    state.collections = ((r[2] && r[2].Items) || []).map(function (i) { return { Id: normalizeId(i.Id), Name: i.Name }; });
+                    // Presets come straight from SeasonConfig; accept PascalCase or camelCase JSON.
+                    state.presets = (r[3] || []).map(function (p) {
+                        var out = {};
+                        Object.keys(p).forEach(function (k) { out[k.charAt(0).toUpperCase() + k.slice(1)] = p[k]; });
+                        return out;
+                    });
+                    state.seasons = (config.Seasons || []).map(function (s) { return s; });
+
+                    var groups = [];
+                    state.presets.forEach(function (p) {
+                        var name = p.Category || "Vorlagen";
+                        var group = groups.filter(function (g) { return g.name === name; })[0];
+                        if (!group) { group = { name: name, items: [] }; groups.push(group); }
+                        group.items.push(p);
+                    });
+                    $("#HspAddPreset").innerHTML = groups.map(function (g) {
+                        return '<optgroup label="' + esc(g.name) + '">' + g.items.map(function (p) {
+                            return '<option value="' + esc(p.Id) + '">' + esc(p.Title) + "</option>";
+                        }).join("") + "</optgroup>";
+                    }).join("") + '<option value="__custom">Eigene Saison…</option>';
+
+                    renderSeasons();
+                    Dashboard.hideLoadingMsg();
+                }).catch(function (err) {
+                    console.error("HomeSectionsPlus: loading failed", err);
+                    Dashboard.hideLoadingMsg();
+                    Dashboard.alert("Konfiguration konnte nicht geladen werden (Server-Log prüfen).");
+                });
+            }
+
+            function saveConfig(e) {
+                if (e) { e.preventDefault(); }
+                readSeasonsFromForm();
+                Dashboard.showLoadingMsg();
+
+                window.ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    textFields.forEach(function (f) { var el = $("#" + f); if (el) { config[f] = el.value; } });
+                    numberFields.forEach(function (f) {
+                        var el = $("#" + f);
+                        if (el && el.value !== "") { config[f] = parseInt(el.value, 10); }
+                    });
+                    boolFields.forEach(function (f) { var el = $("#" + f); if (el) { config[f] = el.checked; } });
+
+                    config.RecentlyAddedLibraryIds = Array.prototype.slice
+                        .call(page.querySelectorAll("#HspLibraries input[type=checkbox]"))
+                        .filter(function (el) { return el.checked; })
+                        .map(function (el) { return el.dataset.libraryId; });
+
+                    config.Seasons = state.seasons;
+                    return window.ApiClient.updatePluginConfiguration(pluginId, config);
+                }).then(function (result) {
+                    Dashboard.processPluginConfigurationUpdateResult(result);
+                    return Promise.all([loadStatus(), loadSeasonStatus()]).then(renderSeasons);
+                }).catch(function (err) {
+                    console.error("HomeSectionsPlus: saving failed", err);
+                    Dashboard.hideLoadingMsg();
+                    Dashboard.alert("Speichern fehlgeschlagen (Server-Log / Browser-Konsole prüfen).");
+                });
+            }
+
+            page.addEventListener("pageshow", function () {
+                page.querySelectorAll(".hsp-tab").forEach(function (b) {
+                    b.onclick = function () { showTab(b.dataset.tab); };
+                });
+                $("#HspAddSeason").onclick = addSeason;
+                $("#HspTestDate").onchange = refreshSeasonStatus;
+                $("#HspSeasons").onclick = onSeasonsClick;
+                $("#HspSeasons").onchange = onSeasonsChange;
+                $("#HomeSectionsPlusSave").onclick = saveConfig;
+                loadConfig();
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>
