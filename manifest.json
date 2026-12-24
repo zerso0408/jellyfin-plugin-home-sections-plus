@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "guid": "e3048654-6cd3-45d8-81d2-14c304f8e606",
+    "versions": [
+      {
+        "version": "1.4.3.0",
+        "changelog": "Seasonal rows no longer answer 500 through Home Screen Sections.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/zerso0408/jellyfin-plugin-home-sections-plus/releases/download/v1.4.3.0/home-sections-plus_1.4.3.0.zip",
+        "checksum": "9543604177343513e28545fd8b64836c",
+        "timestamp": "2026-12-24T00:48:31Z"
+      }
+    ],
+    "name": "Home Sections Plus",
+    "description": "Extra Home Screen Sections: Streamystats recommendations, recently added per library and calendar-driven seasonal sections.",
+    "overview": "Streamystats, recently added per library and seasonal sections for Home Screen Sections.",
+    "owner": "zerso0408",
+    "category": "General"
+  }
+]
