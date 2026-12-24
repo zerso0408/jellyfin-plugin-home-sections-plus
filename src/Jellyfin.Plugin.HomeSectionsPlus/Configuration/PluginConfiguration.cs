@@ -9,7 +9,6 @@ namespace Jellyfin.Plugin.HomeSectionsPlus.Configuration;
 /// </summary>
 public class PluginConfiguration : BasePluginConfiguration
 {
-    // ---------------------------------------------------------------- General
 
     /// <summary>
     /// Gets or sets a value indicating whether this plugin's sections are switched on for every
@@ -18,7 +17,6 @@ public class PluginConfiguration : BasePluginConfiguration
     /// </summary>
     public bool ForceSectionsForAllUsers { get; set; } = true;
 
-    // ---------------------------------------------------------------- Streamystats
 
     /// <summary>Gets or sets a value indicating whether the Streamystats module is on.</summary>
     public bool StreamystatsEnabled { get; set; }
@@ -59,7 +57,6 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Gets or sets the series section title.</summary>
     public string StreamystatsSeriesSectionTitle { get; set; } = "Empfohlene Serien";
 
-    // ---------------------------------------------------------------- Recently added
 
     /// <summary>Gets or sets a value indicating whether the recently added module is on.</summary>
     public bool RecentlyAddedEnabled { get; set; }
@@ -79,7 +76,6 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Gets or sets a value indicating whether new episodes are shown as their series.</summary>
     public bool RecentlyAddedGroupEpisodesAsSeries { get; set; }
 
-    // ---------------------------------------------------------------- Recently played
 
     /// <summary>Gets or sets a value indicating whether the "recently played" module is on.</summary>
     public bool RecentlyPlayedEnabled { get; set; }
@@ -99,7 +95,6 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Gets or sets a value indicating whether started but unfinished items count as played.</summary>
     public bool RecentlyPlayedIncludeInProgress { get; set; } = true;
 
-    // ---------------------------------------------------------------- Seasonal
 
     /// <summary>Gets or sets a value indicating whether the seasonal module is on.</summary>
     public bool SeasonalEnabled { get; set; }

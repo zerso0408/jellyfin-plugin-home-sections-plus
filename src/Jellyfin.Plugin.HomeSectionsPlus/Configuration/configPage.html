@@ -355,14 +355,12 @@
                 return window.ApiClient.getJSON(window.ApiClient.getUrl(path));
             }
 
-            // ------------------------------------------------------------ tabs
 
             function showTab(name) {
                 page.querySelectorAll(".hsp-tab").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === name); });
                 page.querySelectorAll(".hsp-panel").forEach(function (p) { p.hidden = p.dataset.panel !== name; });
             }
 
-            // ------------------------------------------------------------ status
 
             // Why HSS would (not) show a section to the current user.
             function visibilityText(sec) {
@@ -404,7 +402,6 @@
                 });
             }
 
-            // ------------------------------------------------------------ seasons
 
             // Which inputs each anchor kind uses.
             function anchorParts(kind) {
@@ -625,7 +622,6 @@
                 loadSeasonStatus().then(renderSeasons);
             }
 
-            // ------------------------------------------------------------ libraries
 
             function renderLibraries(folders, enabledIds) {
                 var enabled = {};
@@ -642,7 +638,6 @@
                     }).join("");
             }
 
-            // ------------------------------------------------------------ load / save
 
             function loadConfig() {
                 Dashboard.showLoadingMsg();
