@@ -1,0 +1,10 @@
+{
+  "slug": "home-sections-plus",
+  "folder": "HomeSectionsPlus",
+  "project": "src/Jellyfin.Plugin.HomeSectionsPlus/Jellyfin.Plugin.HomeSectionsPlus.csproj",
+  "meta": "src/Jellyfin.Plugin.HomeSectionsPlus/meta.json",
+  "files": [
+    "Jellyfin.Plugin.HomeSectionsPlus.dll",
+    "Jellyfin.Plugin.HomeSectionsPlus.pdb"
+  ]
+}

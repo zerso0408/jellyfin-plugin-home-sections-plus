@@ -168,17 +168,31 @@ GET /HomeSectionsPlus/RecentlyPlayed/Debug?userId=<guid>
 
 ---
 
-## Bauen
+## Installieren
 
-Benötigt das **.NET 10 SDK**.
+In Jellyfin unter Dashboard → Plugins → Repositories verwalten diese Adresse eintragen (eine für alle
+Plugins aus [jellyfin-plugins](https://github.com/zerso0408/jellyfin-plugins)):
 
-```powershell
-./build/build.ps1                 # Version 1.0.0.0
-./build/build.ps1 -Version 1.0.1.0
+```
+https://raw.githubusercontent.com/zerso0408/jellyfin-plugins/main/manifest.json
 ```
 
-Ergebnis: `dist/HomeSectionsPlus_<Version>/` (Ordner zum Kopieren ins Plugin-Verzeichnis) und
-`dist/home-sections-plus_<Version>.zip`.
+Danach steht **Home Sections Plus** im Katalog, und Jellyfin hält es über die geplante Aufgabe „Plugins aktualisieren“
+aktuell. Neue Versionen werden nach einem Neustart des Servers aktiv.
+
+## Bauen
+
+```bash
+python build/release.py --build-only
+```
+
+Benötigt das .NET 10 SDK. In `dist/` liegen danach ein Ordner zum Kopieren ins Plugin-Verzeichnis und
+das ZIP.
+
+## Neue Version veröffentlichen
+
+`version` und `changelog` in `src/Jellyfin.Plugin.HomeSectionsPlus/meta.json` ändern und auf `main` pushen. GitHub Actions baut das Plugin, legt
+das Release an und trägt es in `manifest.json` ein.
 
 ## Aufbau
 
